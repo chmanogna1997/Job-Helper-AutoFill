@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <style>
+
+    body {
+      width: 300px;
+      padding: 15px;
+      background: #f4f7f6;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #runBtn {
+      background: #2ecc71;
+      color: white;
+    }
+
+    #exportBtn {
+      background: #3498db;
+      color: white;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.75;
+    }
+
+    .status {
+      min-height: 18px;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .status.idle {
+      color: #54616a;
+    }
+
+    .status.running {
+      color: #2563eb;
+    }
+
+    .status.complete {
+      color: #15803d;
+    }
+
+    .status.failed {
+      color: #b91c1c;
+    }
+
+    .stats {
+      text-align: center;
+      font-size: 13px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h2>🚀 Job Helper</h2>
+
+    <button id="runBtn">
+      RUN AUTO-FILL
+    </button>
+
+    <button id="exportBtn">
+      Export CSV
+    </button>
+
+    <div
+      id="status"
+      class="status idle"
+      role="status"
+      aria-live="polite"
+    >
+      Ready
+    </div>
+
+  </div>
+
+  <div class="stats">
+
+    Total Jobs Tracked:
+
+    <span id="jobCount">0</span>
+
+  </div>
+
+  <script src="popup.js"></script>
+
+</body>
+
+</html>
